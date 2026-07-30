@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Your Skin Profile — GloWise</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+
+<style>
+
+
+:root{
+
+--cream:#FFF6F2;
+--blush:#F6D8D6;
+--blush-soft:#FBEAE8;
+--teal:#AFCAC5;
+--plum:#4A3B47;
+--coral:#E2836B;
+
+}
+
+
+*{
+
+box-sizing:border-box;
+
+}
+
+
+body{
+
+font-family:'Outfit',sans-serif;
+background:var(--cream);
+color:var(--plum);
+
+}
+
+
+h1,h2,h3{
+
+font-family:'Fraunces',serif;
+
+}
+
+
+
+/* Navbar */
+
+
+.navbar-glow{
+
+background:var(--cream);
+padding:1.1rem 0;
+border-bottom:1px solid rgba(74,59,71,.1);
+
+}
+
+
+
+.brand-mark{
+
+font-family:'Fraunces',serif;
+font-size:1.6rem;
+font-weight:600;
+color:var(--plum);
+
+}
+
+
+.brand-mark span{
+
+color:var(--coral);
+
+}
+
+
+
+
+.nav-link-glow{
+
+color:var(--plum)!important;
+font-weight:500;
+margin:0 .6rem;
+
+}
+
+
+.nav-cta{
+
+background:var(--plum);
+color:white!important;
+border-radius:100px;
+padding:.5rem 1.3rem!important;
+
+}
+
+
+
+
+/* Main */
+
+
+.result-wrap{
+
+max-width:1000px;
+margin:auto;
+padding:4rem 1rem;
+
+}
+
+
+
+.result-head{
+
+text-align:center;
+margin-bottom:3rem;
+
+}
+
+
+
+.result-head span{
+
+color:var(--coral);
+letter-spacing:.15em;
+font-size:.8rem;
+font-weight:600;
+
+}
+
+
+
+.result-head h1{
+
+font-size:2.5rem;
+
+}
+
+
+
+
+
+.profile-card{
+
+background:white;
+border-radius:28px;
+padding:2.5rem;
+box-shadow:0 15px 35px rgba(74,59,71,.15);
+margin-bottom:2rem;
+
+}
+
+
+
+
+
+.product-card{
+
+background:white;
+border-radius:22px;
+padding:2rem;
+height:100%;
+box-shadow:0 10px 25px rgba(74,59,71,.12);
+transition:.3s;
+text-align:center;
+
+}
+
+
+
+.product-card:hover{
+
+transform:translateY(-6px);
+
+}
+
+
+
+
+.product-icon{
+
+font-size:3rem;
+background:var(--blush-soft);
+height:90px;
+width:90px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+
+}
+
+
+
+
+
+.badge-soft{
+
+background:var(--blush-soft);
+padding:.5rem 1rem;
+border-radius:50px;
+
+}
+
+
+
+
+
+.btn-glow{
+
+background:var(--plum);
+color:white;
+border-radius:100px;
+padding:.7rem 1.6rem;
+
+}
+
+
+.btn-glow:hover{
+
+background:var(--coral);
+color:white;
+
+}
+
+
+
+
+footer{
+
+background:white;
+padding:2rem;
+margin-top:4rem;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- Navbar -->
+
+
+<nav class="navbar navbar-expand-lg navbar-glow sticky-top">
+
+
+<div class="container">
+
+
+<a class="navbar-brand brand-mark" href="index.html">
+
+Glo<span>W</span>ise
+
+</a>
+
+
+
+<div>
+
+
+<a class="nav-link d-inline nav-link-glow" href="index.html">
+Home
+</a>
+
+
+<a class="nav-link d-inline nav-link-glow" href="products.html">
+Products
+</a>
+
+
+
+<a class="nav-link d-inline nav-cta" href="quiz.html">
+Retake Quiz
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+<div class="result-wrap">
+
+
+
+
+
+<div class="result-head">
+
+
+<span>
+YOUR PERSONAL PROFILE
+</span>
+
+
+<h1>
+
+Your Personalized Skin Routine ✨
+
+</h1>
+
+
+<p>
+Based on your assessment, we selected products suitable for your skin type.
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Analysis -->
+
+
+<div class="profile-card">
+
+
+<h2>
+
+<i class="bi bi-stars"></i>
+Your Skin Analysis
+
+</h2>
+
+
+<hr>
+
+
+
+<div class="row">
+
+
+<div class="col-md-6">
+
+
+<p>
+<b>Skin Type:</b>
+<span id="skinType"></span>
+</p>
+
+
+
+<p>
+<b>Main Concern:</b>
+<span id="concern"></span>
+</p>
+
+
+</div>
+
+
+
+
+<div class="col-md-6">
+
+
+<p>
+<b>Sun Exposure:</b>
+<span id="sun"></span>
+</p>
+
+
+
+<p>
+<b>Routine Level:</b>
+<span id="routine"></span>
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<h2 class="mb-4">
+
+Recommended Routine For You
+
+</h2>
+
+
+
+
+
+
+<div class="row g-4" id="products">
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<footer>
+
+
+<div class="container text-center">
+
+
+<a class="brand-mark">
+
+Glo<span>W</span>ise
+
+</a>
+
+
+<p class="mt-2">
+
+© 2026 GloWise. Student Project.
+
+</p>
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+
+
+<script>
+
+
+
+// Get assessment result
+
+
+const profile = JSON.parse(
+sessionStorage.getItem("glowiseProfile")
+);
+
+
+
+
+if(!profile){
+
+window.location.href="quiz.html";
+
+}
+
+
+
+
+// Display profile information
+
+
+document.getElementById("skinType").innerHTML =
+profile.skinType;
+
+
+
+document.getElementById("concern").innerHTML =
+profile.primaryConcernLabel || "General Care";
+
+
+
+document.getElementById("sun").innerHTML =
+profile.sun;
+
+
+
+document.getElementById("routine").innerHTML =
+profile.routineLevel;
+
+
+
+
+
+
+
+
+// Skin Type Based Products
+
+
+
+const products = {
+
+
+
+dry:[
+
+
+{
+icon:"💧",
+name:"Cetaphil Moisturizing Lotion",
+desc:"Deep hydration and barrier support specially for dry skin."
+},
+
+
+{
+icon:"🌙",
+name:"CeraVe Skin Renewing Night Cream",
+desc:"Overnight nourishment to restore moisture balance."
+}
+
+
+],
+
+
+
+
+
+
+oily:[
+
+
+{
+icon:"☀️",
+name:"Pilgrim SPF 50 Sunscreen",
+desc:"Lightweight sunscreen suitable for oily skin."
+},
+
+
+{
+icon:"✨",
+name:"Minimalist Niacinamide Serum",
+desc:"Helps control excess oil and improves skin balance."
+}
+
+
+],
+
+
+
+
+
+
+combination:[
+
+
+{
+icon:"🌿",
+name:"Plum Green Tea Moisturizer",
+desc:"Balances hydration for combination skin."
+},
+
+
+{
+icon:"💧",
+name:"Hyaluronic Acid Serum",
+desc:"Provides lightweight moisture."
+}
+
+
+],
+
+
+
+
+
+
+sensitive:[
+
+
+{
+icon:"🌸",
+name:"Cetaphil Gentle Cleanser",
+desc:"A mild cleanser suitable for sensitive skin."
+},
+
+
+{
+icon:"🍃",
+name:"Barrier Repair Cream",
+desc:"Helps calm and protect sensitive skin."
+}
+
+
+],
+
+
+
+
+
+
+normal:[
+
+
+{
+icon:"✨",
+name:"Vitamin C Glow Serum",
+desc:"Maintains natural brightness and glow."
+},
+
+
+{
+icon:"🌙",
+name:"Nourishing Night Cream",
+desc:"Supports healthy skin overnight."
+}
+
+
+]
+
+
+
+};
+
+
+
+
+
+
+
+let skin =
+profile.skinType;
+
+
+
+let recommendations =
+products[skin] || products.normal;
+
+
+
+
+
+
+const productArea =
+document.getElementById("products");
+
+
+
+
+
+
+recommendations.forEach(product=>{
+
+
+productArea.innerHTML += `
+
+
+<div class="col-md-6">
+
+
+<div class="product-card">
+
+
+<div class="product-icon">
+
+${product.icon}
+
+</div>
+
+
+
+<h3 class="mt-3">
+
+${product.name}
+
+</h3>
+
+
+
+<p>
+
+${product.desc}
+
+</p>
+
+
+
+<span class="badge-soft">
+
+Recommended For You
+
+</span>
+
+
+
+</div>
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

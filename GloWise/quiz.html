@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Assessment — GloWise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+  :root{
+    --cream:#FFF6F2;
+    --blush:#F6D8D6;
+    --blush-soft:#FBEAE8;
+    --teal:#AFCAC5;
+    --teal-dark:#6E9A92;
+    --plum:#4A3B47;
+    --coral:#E2836B;
+    --gold:#C9A227;
+    --shadow: 0 12px 30px -12px rgba(74,59,71,0.25);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:'Outfit', sans-serif;
+    background:var(--cream);
+    color:var(--plum);
+    min-height:100vh;
+  }
+  h1,h2,h3,.display-font{ font-family:'Fraunces', serif; }
+  a{ text-decoration:none; }
+
+  /* Navbar (shared style) */
+  .navbar-glow{ background:var(--cream); padding:1.1rem 0; border-bottom:1px solid rgba(74,59,71,0.08); }
+  .brand-mark{ font-family:'Fraunces', serif; font-weight:600; font-size:1.6rem; color:var(--plum); letter-spacing:-0.02em; }
+  .brand-mark span{ color:var(--coral); }
+  .nav-link-glow{ color:var(--plum) !important; font-weight:500; font-size:0.95rem; margin:0 0.65rem; position:relative; padding-bottom:4px !important; }
+  .nav-link-glow::after{ content:""; position:absolute; left:0; bottom:0; width:0%; height:2px; background:var(--coral); transition:width .25s ease; }
+  .nav-link-glow:hover::after{ width:100%; }
+  .nav-cta{ background:var(--plum); color:#fff !important; padding:0.5rem 1.3rem; border-radius:100px; font-weight:500; font-size:0.9rem; }
+  .nav-cta:hover{ background:var(--coral); }
+
+  /* Quiz shell */
+  .quiz-wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:3rem 1rem 5rem;
+  }
+  .quiz-head{
+    text-align:center;
+    margin-bottom:2rem;
+  }
+  .quiz-head .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.75rem;
+    font-weight:600;
+    color:var(--coral);
+    display:block;
+    margin-bottom:0.5rem;
+  }
+  .quiz-head h1{ font-size:1.9rem; font-weight:600; }
+
+  .progress-track{
+    height:8px;
+    background:var(--blush-soft);
+    border-radius:100px;
+    overflow:hidden;
+    margin-bottom:0.6rem;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--coral), var(--gold));
+    border-radius:100px;
+    transition:width .4s ease;
+    width:12.5%;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.8rem;
+    color:#8a7c85;
+    margin-bottom:2.2rem;
+  }
+
+  .quiz-card{
+    background:#fff;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:2.6rem 2.2rem;
+    min-height:360px;
+    display:flex;
+    flex-direction:column;
+  }
+  .q-number{
+    font-family:'Fraunces', serif;
+    font-size:0.85rem;
+    color:var(--teal-dark);
+    font-weight:600;
+    margin-bottom:0.4rem;
+  }
+  .q-title{
+    font-size:1.4rem;
+    font-weight:600;
+    margin-bottom:0.3rem;
+  }
+  .q-sub{
+    color:#8a7c85;
+    font-size:0.9rem;
+    margin-bottom:1.8rem;
+  }
+
+  .option-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0.9rem;
+    flex:1;
+  }
+  @media (max-width:576px){
+    .option-grid{ grid-template-columns:1fr; }
+  }
+  .option-card{
+    border:1.5px solid #eee0dc;
+    border-radius:16px;
+    padding:1.1rem 1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    transition:border-color .2s ease, background .2s ease, transform .15s ease;
+    background:var(--cream);
+  }
+  .option-card:hover{ border-color:var(--teal); transform:translateY(-2px); }
+  .option-card.selected{
+    border-color:var(--coral);
+    background:var(--blush-soft);
+  }
+  .option-icon{ font-size:1.5rem; flex-shrink:0; }
+  .option-text{ font-size:0.92rem; font-weight:500; line-height:1.3; }
+  .option-text small{ display:block; font-weight:400; color:#8a7c85; font-size:0.78rem; margin-top:0.15rem; }
+
+  .quiz-nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:2rem;
+  }
+  .btn-quiz-back{
+    background:transparent;
+    border:none;
+    color:#8a7c85;
+    font-weight:500;
+    font-size:0.9rem;
+  }
+  .btn-quiz-back:hover{ color:var(--plum); }
+  .btn-quiz-next{
+    background:var(--plum);
+    color:#fff;
+    border:none;
+    padding:0.7rem 1.8rem;
+    border-radius:100px;
+    font-weight:500;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-quiz-next:hover:not(:disabled){ background:var(--coral); transform:translateY(-2px); }
+  .btn-quiz-next:disabled{ opacity:0.4; cursor:not-allowed; }
+
+  .skip-link{
+    display:block;
+    text-align:center;
+    margin-top:1.6rem;
+    font-size:0.85rem;
+    color:#a8969f;
+  }
+  .skip-link:hover{ color:var(--coral); }
+
+  footer{ background:#fff; padding:2.5rem 0; border-top:1px solid rgba(74,59,71,0.08); font-size:0.9rem; color:#8a7c85; }
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg navbar-glow sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="index.html">Glo<span>W</span>ise</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link nav-link-glow" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-glow" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-glow active" href="quiz.html">Skin Assessment</a></li>
+        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta" href="products.html">Browse All</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Quiz ===== -->
+<div class="quiz-wrap">
+  <div class="quiz-head">
+    <span class="eyebrow">60-second assessment</span>
+    <h1>Let's figure out your skin</h1>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label">
+    <span id="progressText">Question 1 of 8</span>
+    <span id="progressPercent">12%</span>
+  </div>
+
+  <div class="quiz-card">
+    <div id="questionArea"></div>
+
+    <div class="quiz-nav">
+      <button class="btn-quiz-back" id="backBtn" style="visibility:hidden;"><i class="bi bi-arrow-left me-1"></i>Back</button>
+      <button class="btn-quiz-next" id="nextBtn" disabled>Next<i class="bi bi-arrow-right ms-1"></i></button>
+    </div>
+  </div>
+
+  <a href="products.html" class="skip-link">Skip the assessment — browse all products instead</a>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <a href="index.html" class="brand-mark">Glo<span style="color:var(--coral)">W</span>ise</a>
+    <p class="mb-0">&copy; 2026 GloWise. A student project built for learning purposes.</p>
+    <div>
+      <a href="#" class="text-muted me-3"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="text-muted me-3"><i class="bi bi-pinterest"></i></a>
+      <a href="#" class="text-muted"><i class="bi bi-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ============================================================
+   GloWise — Skin & Lifestyle Assessment
+   Each question stores its answer under a "field" key.
+   Selected values become the tag profile read by results.html
+============================================================ */
+const questions = [
+  {
+    field: "skinType",
+    title: "How would you describe your skin type?",
+    sub: "Pick the one that fits most days — not just today.",
+    options: [
+      { value:"oily", icon:"💦", label:"Oily", note:"Shiny, especially by midday" },
+      { value:"dry", icon:"🍂", label:"Dry", note:"Feels tight or flaky" },
+      { value:"combination", icon:"🌗", label:"Combination", note:"Oily T-zone, dry elsewhere" },
+      { value:"normal", icon:"🌿", label:"Normal", note:"Balanced, rarely reactive" },
+      { value:"sensitive", icon:"🌸", label:"Sensitive", note:"Reacts easily to products" }
+    ]
+  },
+  {
+    field: "behavior",
+    title: "By the end of the day, your skin usually feels...",
+    sub: "This helps us double-check your skin type above.",
+    options: [
+      { value:"oily", icon:"✨", label:"Shiny & greasy", note:"Especially forehead and nose" },
+      { value:"dry", icon:"🥀", label:"Tight & flaky", note:"Feels dehydrated" },
+      { value:"normal", icon:"😌", label:"Comfortable", note:"No real change all day" },
+      { value:"sensitive", icon:"🔴", label:"Red or irritated", note:"Easily flushed or itchy" }
+    ]
+  },
+  {
+    field: "concern",
+    title: "What's the one thing you'd fix first?",
+    sub: "Choose your top priority — we'll build around it.",
+    options: [
+      { value:"acne", icon:"🌱", label:"Acne & breakouts" },
+      { value:"dullness", icon:"✨", label:"Dark spots & dullness" },
+      { value:"aging", icon:"⏳", label:"Fine lines & aging" },
+      { value:"dryness", icon:"💧", label:"Dryness & dehydration" },
+      { value:"redness", icon:"🌸", label:"Redness & sensitivity" }
+    ]
+  },
+  {
+    field: "pores",
+    title: "How visible are your pores?",
+    sub: "Look at your nose and cheeks in natural light.",
+    options: [
+      { value:"large", icon:"🔍", label:"Large & visible" },
+      { value:"small", icon:"🔹", label:"Small, barely visible" },
+      { value:"varies", icon:"🌗", label:"Varies by area" }
+    ]
+  },
+  {
+    field: "sun",
+    title: "How much direct sun do you get on a typical day?",
+    sub: "Include commuting and time near windows.",
+    options: [
+      { value:"low", icon:"🌥️", label:"Under 30 minutes" },
+      { value:"medium", icon:"🌤️", label:"1–3 hours" },
+      { value:"high", icon:"☀️", label:"3+ hours" }
+    ]
+  },
+  {
+    field: "routineLevel",
+    title: "What does your current routine look like?",
+    sub: "Be honest — we'll match products to your comfort level.",
+    options: [
+      { value:"none", icon:"🚿", label:"No routine", note:"Just water, maybe soap" },
+      { value:"basic", icon:"🧴", label:"Basic", note:"Cleanser + moisturizer" },
+      { value:"advanced", icon:"🧪", label:"Advanced", note:"Multi-step, serums & actives" }
+    ]
+  },
+  {
+    field: "sensitivity",
+    title: "Do you have any known sensitivities?",
+    sub: "This keeps us from recommending something that'll irritate you.",
+    options: [
+      { value:"fragrance", icon:"🚫", label:"Fragrance-sensitive" },
+      { value:"actives", icon:"⚠️", label:"Reacts to strong actives", note:"Retinol, acids, etc." },
+      { value:"none", icon:"✅", label:"None that I know of" }
+    ]
+  },
+  {
+    field: "age",
+    title: "What's your age range?",
+    sub: "Helps us calibrate anti-aging recommendations sensibly.",
+    options: [
+      { value:"under20", icon:"🌱", label:"Under 20" },
+      { value:"twenties", icon:"🌷", label:"20s" },
+      { value:"thirties", icon:"🌻", label:"30s" },
+      { value:"fortyplus", icon:"🌼", label:"40+" }
+    ]
+  }
+];
+
+let currentIndex = 0;
+const answers = {};
+
+function renderQuestion(){
+  const q = questions[currentIndex];
+  const savedVal = answers[q.field];
+
+  const optionsHtml = q.options.map(opt => `
+    <div class="option-card ${savedVal === opt.value ? 'selected' : ''}" data-value="${opt.value}">
+      <span class="option-icon">${opt.icon}</span>
+      <span class="option-text">${opt.label}${opt.note ? `<small>${opt.note}</small>` : ''}</span>
+    </div>
+  `).join('');
+
+  $('#questionArea').html(`
+    <div class="q-number">Question ${currentIndex + 1} of ${questions.length}</div>
+    <h2 class="q-title">${q.title}</h2>
+    <p class="q-sub">${q.sub}</p>
+    <div class="option-grid">${optionsHtml}</div>
+  `);
+
+  // progress bar
+  const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
+  $('#progressFill').css('width', pct + '%');
+  $('#progressText').text(`Question ${currentIndex + 1} of ${questions.length}`);
+  $('#progressPercent').text(pct + '%');
+
+  // back button visibility
+  $('#backBtn').css('visibility', currentIndex === 0 ? 'hidden' : 'visible');
+
+  // next button state + label
+  $('#nextBtn').prop('disabled', !savedVal);
+  $('#nextBtn').html(
+    currentIndex === questions.length - 1
+      ? 'See My Results <i class="bi bi-stars ms-1"></i>'
+      : 'Next <i class="bi bi-arrow-right ms-1"></i>'
+  );
+}
+
+/* Select an option */
+$(document).on('click', '.option-card', function(){
+  const q = questions[currentIndex];
+  answers[q.field] = $(this).data('value');
+  $('.option-card').removeClass('selected');
+  $(this).addClass('selected');
+  $('#nextBtn').prop('disabled', false);
+});
+
+/* Next / Submit */
+$('#nextBtn').on('click', function(){
+  if (currentIndex < questions.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    submitAssessment();
+  }
+});
+
+/* Back */
+$('#backBtn').on('click', function(){
+  if (currentIndex > 0){
+    currentIndex--;
+    renderQuestion();
+  }
+});
+
+/* Build the tag profile and hand off to results.html */
+function submitAssessment(){
+  // Map the "concern" answer to the concern labels used in the product data
+  const concernMap = {
+    acne: "Acne",
+    dullness: "Brightening",
+    aging: "Anti-aging",
+    dryness: "Dryness",
+    redness: "Sensitive Skin"
+  };
+
+  const profile = {
+    skinType: answers.skinType,
+    behavior: answers.behavior,
+    concern: answers.concern,
+    primaryConcernLabel: concernMap[answers.concern] || "Brightening",
+    pores: answers.pores,
+    sun: answers.sun,
+    routineLevel: answers.routineLevel,
+    sensitivity: answers.sensitivity,
+    age: answers.age,
+    // secondary concern boost: strong sun exposure also nudges Sun Protection products
+    boostConcerns: answers.sun === "high" ? ["Sun Protection"] : []
+  };
+
+  sessionStorage.setItem('glowiseProfile', JSON.stringify(profile));
+  window.location.href = 'results.html';
+}
+
+$(function(){
+  renderQuestion();
+});
+</script>
+</body>
+</html>
